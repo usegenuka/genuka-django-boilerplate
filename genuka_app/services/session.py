@@ -6,6 +6,7 @@ import time
 import logging
 from typing import Optional
 from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest, HttpResponse
 
 from ..models import Company
@@ -28,7 +29,9 @@ class SessionService:
     REFRESH_MAX_AGE = 60 * 60 * 24 * 30  # 30 days in seconds
 
     def __init__(self):
-        self.secret = settings.GENUKA_CLIENT_SECRET
+        self.secret = settings.SESSION_SECRET
+        if len(self.secret) < 32:
+            raise ImproperlyConfigured('SESSION_SECRET is missing or shorter than 32 characters')
 
     def create_session(self, company_id: str, response: HttpResponse) -> str:
         """

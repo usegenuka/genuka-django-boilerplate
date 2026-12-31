@@ -16,7 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-change-me-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
@@ -119,6 +119,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 GENUKA_URL = os.getenv('GENUKA_URL', 'https://api.genuka.com')
 GENUKA_CLIENT_ID = os.getenv('GENUKA_CLIENT_ID', '')
 GENUKA_CLIENT_SECRET = os.getenv('GENUKA_CLIENT_SECRET', '')
+
+# Signs the app's own sessions: at least 32 random characters
+SESSION_SECRET = os.getenv('SESSION_SECRET', '')
+
 GENUKA_REDIRECT_URI = os.getenv('GENUKA_REDIRECT_URI', 'http://localhost:8000/api/auth/callback')
 GENUKA_DEFAULT_REDIRECT = os.getenv('GENUKA_DEFAULT_REDIRECT', '/dashboard')
 

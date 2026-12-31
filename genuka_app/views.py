@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.conf import settings
 
 from .services import OAuthService, CompanyService, SessionService, GenukaApiService
+from .services.webhook import read_signed_webhook
 from .models import Company
 
 logger = logging.getLogger(__name__)
@@ -117,12 +118,13 @@ class WebhookView(View):
             - company_id: Genuka company ID
         """
         try:
-            # Parse JSON body
-            body = json.loads(request.body)
+            webhook = read_signed_webhook(request.body)
+            if webhook is None:
+                return JsonResponse({'error': 'Invalid signature'}, status=401)
 
-            event_type = body.get('type')
-            event_data = body.get('data', {})
-            company_id = body.get('company_id')
+            event_type = webhook['type']
+            event_data = webhook['data']
+            company_id = webhook['company_id']
 
             logger.info(f"Webhook received: {event_type} for company {company_id}")
 

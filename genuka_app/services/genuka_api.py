@@ -68,7 +68,7 @@ class GenukaApiService:
         Raises:
             Exception: If token refresh fails
         """
-        refresh_url = f"{self.base_url}/oauth/refresh"
+        refresh_url = f"{self.base_url}/oauth/token/refresh"
 
         payload = {
             'refresh_token': refresh_token,
